@@ -6,6 +6,7 @@ import org.springframework.data.relational.core.mapping.Table;
 import org.springframework.data.relational.core.mapping.Column;
 
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 @Data
 @Table("disease")
@@ -33,11 +34,11 @@ public class Disease {
     private Long numericValue;
 
     @Column("record_date")
-    private LocalDateTime recordDate;
+    private OffsetDateTime recordDate;
 
     @Column("time_begin")
-    private LocalDateTime timeBegin;
+    private OffsetDateTime timeBegin;
 
     @Column("time_end")
-    private LocalDateTime timeEnd;
+    private OffsetDateTime timeEnd;
 }
