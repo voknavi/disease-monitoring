@@ -20,19 +20,14 @@ public class SecurityConfig {
                 .csrf().disable()
                 .httpBasic().disable()
                 .formLogin().disable()
-
-                // ✅ включаем CORS
                 .cors().and()
 
                 .securityContextRepository(securityContextRepository)
                 .authorizeExchange()
-                // ✅ разрешаем OPTIONS-запросы
                 .pathMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
                 .pathMatchers("/auth/**", "/actuator/**").permitAll()
                 .pathMatchers("/disease").permitAll()
                 .pathMatchers("/disease/**").permitAll()
-
-                // если хочешь — можно открыть GET индикаторов
                 .pathMatchers("/indicators").permitAll()
 
                 .anyExchange().authenticated();

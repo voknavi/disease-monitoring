@@ -16,7 +16,7 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public Mono<ResponseEntity<String>> register(@RequestBody RegisterRequest req) {
+    public Mono<ResponseEntity<String>> register(@RequestBody AuthRequest req) {
         return authService.register(req)
                 .map(r -> ResponseEntity.ok("User registered"))
                 .onErrorResume(e -> Mono.just(ResponseEntity.badRequest().body(e.getMessage())));
