@@ -21,7 +21,7 @@ public class AuthService {
     private final BCryptPasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
 
-    public Mono<String> register(RegisterRequest req) {
+    public Mono<String> register(AuthRequest req) {
         int defaultRoleId = 1;
 
         return userRepository.findByUsername(req.getUsername())

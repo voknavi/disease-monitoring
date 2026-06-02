@@ -22,7 +22,7 @@ public class ReactiveUserDetailsServiceImpl implements ReactiveUserDetailsServic
                 .flatMap(user ->
                         roleRepository.findById(user.getRoleId())
                                 .map(role -> {
-                                    String roleName = role.getName(); // e.g. "ROLE_ADMIN"
+                                    String roleName = role.getName();
                                     var auth = new SimpleGrantedAuthority(roleName);
                                     return User.withUsername(user.getUsername())
                                             .password(user.getPassword())
